@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Time and a Half Calculator</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
+
+        :root {
+            --brand-blue: #0056b3;
+            --brand-green: #10b981;
+            --text-main: #1e293b;
+            --border-color: #cbd5e1;
+        }
+
+        * { font-family: 'Poppins', sans-serif !important; box-sizing: border-box; }
+        body { background-color: #f1f5f9; margin: 0; padding: 20px; display: flex; justify-content: center; }
+
+        .ot-calc-container { 
+            width: 100%; 
+            max-width: 550px; 
+            border-radius: 16px; 
+            border: 1px solid var(--border-color); 
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08); 
+            overflow: hidden; 
+            background: #ffffff;
+        }
+
+        .section-header { 
+            background: #f8fafc; 
+            padding: 16px 24px; 
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .section-header h2 { 
+            font-size: 14px; 
+            margin: 0; 
+            color: var(--brand-blue); 
+            text-transform: uppercase; 
+            font-weight: 700; 
+            letter-spacing: 1px;
+        }
+
+        .section-content { 
+            padding: 24px; 
+            display: flex; 
+            flex-direction: column; 
+            gap: 18px; 
+        }
+
+        .input-row { display: flex; flex-direction: column; gap: 8px; }
+        .input-row label { font-size: 14px; color: var(--text-main); font-weight: 600; }
+
+        .field-group {
+            display: flex; 
+            align-items: stretch; 
+            border: 1.5px solid var(--border-color); 
+            border-radius: 10px; 
+            overflow: hidden; 
+            background: #fff; 
+            min-height: 54px;
+        }
+
+        input { flex: 2; min-width: 0; padding: 12px 15px; border: none; outline: none; font-size: 16px; font-weight: 600; color: var(--text-main); }
+        .unit-select {
+            flex: 1; border: none; border-left: 1px solid var(--border-color); background: #f8fafc;
+            padding: 0 10px; font-size: 12px; font-weight: 600; color: var(--brand-blue); cursor: pointer; outline: none;
+        }
+
+        .results-box { background: #0f172a; color: white; padding: 30px 24px 50px 24px; border-top: 1px solid #334155; }
+        .res-line { display: flex; justify-content: space-between; margin-bottom: 12px; font-size: 14px; color: #94a3b8; }
+        .res-line span:last-child { color: #f8fafc; font-weight: 600; }
+
+        .total-line { border-top: 1px dotted #334155; margin-top: 20px; padding-top: 20px; text-align: center; }
+        .total-label { font-size: 13px; text-transform: uppercase; color: #94a3b8; font-weight: 700; letter-spacing: 1px;}
+        .total-value { font-size: 38px; font-weight: 700; color: var(--brand-green); margin-top: 8px; }
+
+        .btn-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 30px; }
+        .btn-action { padding: 14px 2px; border-radius: 8px; border: 1px solid #334155; background: #1e293b; color: white; font-size: 11px; font-weight: 600; cursor: pointer; transition: 0.2s; }
+        .btn-action:hover { background: #334155; }
+        .btn-reset { border-color: #ef4444; color: #fca5a5; }
+
+        @media (max-width: 480px) {
+            body { padding: 10px; }
+            .btn-row { grid-template-columns: 1fr; }
+            .total-value { font-size: 30px; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="ot-calc-container">
+    <div class="section-header"><h2>💰 Regular Pay Details</h2></div>
+    <div class="section-content">
+        <div class="input-row">
+            <label>Regular Pay</label>
+            <div class="field-group">
+                <input type="number" id="salary" placeholder="0">
+                <select id="curr" class="unit-select">
+                    <option value="USD" selected>USD</option>
+                    <option value="GBP">GBP</option>
+                    <option value="EUR">EUR</option>
+                    <option value="PKR">PKR</option>
+                    <option value="INR">INR</option>
+                </select>
+                <select id="payFreq" class="unit-select">
+                    <option value="hour" selected>Hour</option>
+                    <option value="day">Day</option>
+                    <option value="week">Week</option>
+                    <option value="month">Month</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="input-row">
+            <label>Regular Work Duration</label>
+            <div class="field-group">
+                <input type="number" id="workVal" placeholder="0">
+                <select id="workUnit" class="unit-select">
+                    <option value="hours" selected>Hours</option>
+                    <option value="days">Days</option>
+                </select>
+                <select id="workFreq" class="unit-select">
+                    <option value="day" selected>Day</option>
+                    <option value="week">Week</option>
+                    <option value="month">Month</option>
+                </select>
+            </div>
+        </div>
+    </div>
+
+    <div class="section-header"><h2>⚡ Overtime Details</h2></div>
+    <div class="section-content">
+        <div class="input-row">
+            <label>Time and a Half Hours Worked (1.5x)</label>
+            <div class="field-group">
+                <input type="number" id="otVal" placeholder="0">
+                <select id="otFreq" class="unit-select">
+                    <option value="day" selected>Day</option>
+                    <option value="week">Week</option>
+                    <option value="month">Month</option>
+                </select>
+            </div>
+        </div>
+    </div>
+
+    <div class="results-box">
+        <div class="res-line"><span>Regular Hourly Rate</span><span><span class="curr-txt">USD</span> <span id="out-hourly">0.00</span></span></div>
+        <div class="res-line"><span>Time and a Half Rate</span><span><span class="curr-txt">USD</span> <span id="out-ot-rate">0.00</span></span></div>
+        <div class="res-line"><span>Total Time and a Half Pay</span><span><span class="curr-txt">USD</span> <span id="out-ot-only">0.00</span></span></div>
+        
+        <div class="total-line">
+            <span class="total-label">Total Income (Incl. OT)</span>
+            <div class="total-value"><span class="curr-txt">USD</span> <span id="out-gross">0.00</span></div>
+        </div>
+
+        <div class="btn-row">
+            <button id="resetBtn" class="btn-action btn-reset">Reset</button>
+            <button onclick="window.print()" class="btn-action">Download</button>
+            <button id="shareBtn" class="btn-action">Share</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    const inputs = document.querySelectorAll('input, select');
+
+    function calc() {
+        const salary = parseFloat(document.getElementById('salary').value) || 0;
+        const payFreq = document.getElementById('payFreq').value;
+        const workVal = parseFloat(document.getElementById('workVal').value) || 0;
+        const workUnit = document.getElementById('workUnit').value;
+        const workFreq = document.getElementById('workFreq').value;
+        const otVal = parseFloat(document.getElementById('otVal').value) || 0;
+        const otFreq = document.getElementById('otFreq').value;
+        const currency = document.getElementById('curr').value;
+
+        let dpm = 22, wpm = 4.33, hpd = 8;
+        
+        let hourly = 0;
+        if (salary > 0) {
+            if (payFreq === "hour") {
+                hourly = salary;
+            } else {
+                let workInHrs = (workUnit === "days") ? workVal * hpd : workVal;
+                let monthlyRegHrs = (workFreq === "day") ? workInHrs * dpm : (workFreq === "week" ? workInHrs * wpm : workInHrs);
+
+                if (payFreq === "month") hourly = salary / (monthlyRegHrs || 1);
+                else if (payFreq === "week") hourly = salary / ((monthlyRegHrs / wpm) || 1);
+                else if (payFreq === "day") hourly = salary / (workInHrs || 1);
+            }
+        }
+
+        let periodRegPay = 0;
+        let curHrs = (workUnit === "days") ? workVal * hpd : workVal;
+        if (otFreq === "day") {
+            periodRegPay = hourly * (workFreq === "day" ? curHrs : (workFreq === "week" ? curHrs / 5 : curHrs / dpm));
+        } else if (otFreq === "week") {
+            periodRegPay = hourly * (workFreq === "week" ? curHrs : (workFreq === "day" ? curHrs * 5 : curHrs / wpm));
+        } else {
+            periodRegPay = hourly * (workFreq === "month" ? curHrs : (workFreq === "week" ? curHrs * wpm : curHrs * dpm));
+        }
+
+        const totalOT = (hourly * 1.5) * otVal;
+        document.querySelectorAll('.curr-txt').forEach(el => el.innerText = currency);
+        document.getElementById('out-hourly').innerText = hourly.toFixed(2);
+        document.getElementById('out-ot-rate').innerText = (hourly * 1.5).toFixed(2);
+        document.getElementById('out-ot-only').innerText = totalOT.toLocaleString(undefined, {minimumFractionDigits: 2});
+        document.getElementById('out-gross').innerText = (periodRegPay + totalOT).toLocaleString(undefined, {minimumFractionDigits: 2});
+    }
+
+    document.getElementById('resetBtn').addEventListener('click', () => {
+        document.querySelectorAll('input').forEach(i => i.value = '');
+        calc();
+    });
+
+    inputs.forEach(el => el.addEventListener('input', calc));
+    window.onload = calc;
+</script>
+
+</body>
+</html>
